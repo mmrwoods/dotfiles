@@ -117,13 +117,17 @@ augroup vimrc_lsp
     \   args: []
     \ }])
 
-  " npm install -g vim-language-server
+  " go install github.com/neoclide/vimls-go/cmd/vimls@v0.2.1
   autocmd User LspSetup call LspAddServer([#{
     \   name: 'vimls',
     \   filetype: 'vim',
-    \   path: '~/code/vim-language-server/bin/index.js',
-    \   args: ['--stdio'],
-    \   initializationOptions: #{ diagnostic: #{ enable: v:true } }
+    \   path: 'vimls',
+    \   args: [],
+    \   debug: v:true,
+    \   initializationOptions: #{
+    \     runtimepath: globpath(&runtimepath, '', 0, 1),
+    \     vimVersion: 9.0,
+    \   }
     \ }])
 
   " brew install bash-language-server
