@@ -38,3 +38,8 @@ xnoremap <leader>fo <Cmd>FuzzyLspDocumentSymbols<CR>
 xnoremap <leader>fs <Cmd>FuzzyLspWorkspaceSymbols<CR>
 " https://github.com/vim-fuzzbox/fuzzbox-unicode.vim
 nnoremap <leader>fu :FuzzyUnicode<CR>
+
+if has('gui_macvim')
+  " Allow Cmd+Enter to toggle fullscreen while Fuzzbox is open
+  let g:fuzzbox_keymaps = #{ fullscreen: ["\<C-D-f>", "\<D-Enter>"] }
+endif
