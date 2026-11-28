@@ -235,6 +235,8 @@ alias b='bundle'
 alias bi='bundle install'
 alias be='bundle exec'
 
+alias cap='bundle exec cap'
+
 alias c='bundle exec cucumber -r features'
 alias cw='bundle exec cucumber -r features -p wip'
 alias cq='bundle exec cucumber -r features --tags ~@javascript --tags ~@slow'

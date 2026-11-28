@@ -15,12 +15,12 @@ _find_capfile()
 _cap_dash_t()
 {
   # this is the raw call to capistrano
-  if cap --version | grep "Rake" > /dev/null; then
+  if bundle exec cap --version | grep "Rake" > /dev/null; then
     # capistrano 3+
-    echo "$(cap -AT)"
+    echo "$(bundle exec cap -AT)"
   else
     # capistrano 2
-    echo "$(cap -vT)"
+    echo "$(bundle exec cap -vT)"
   fi
 }
 
