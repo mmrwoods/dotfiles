@@ -15,8 +15,5 @@ ln -s $dir/bundler ~/.bundle/config
 # symlink rspec config file
 ln -s $dir/rspec ~/.rspec
 
-# symlink spring config file
-ln -s $dir/spring.rb ~/.spring.rb
-
 # symlink rc files
 ls $dir/*rc | while read path; do ln -s $path ~/.$(basename $path); done

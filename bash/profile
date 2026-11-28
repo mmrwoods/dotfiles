@@ -30,7 +30,6 @@ for cmd in grep fgrep egrep; do
 done
 
 # Spring is a PITA for anything other than simple development workflows
-# Use spring command to explicitly use as required (see aliases below)
 export DISABLE_SPRING=1
 
 # Stop homebrew from auto-updating, which can cause mayhem
@@ -243,14 +242,6 @@ alias cj='bundle exec cucumber -r features --tags @javascript'
 alias r='bundle exec rspec spec'
 alias rw='bundle exec rspec spec --tag wip'
 alias rf='bundle exec rspec spec --only-failures'
-
-alias sc='spring cucumber -r features'
-alias scw='spring cucumber -r features -p wip'
-alias scq='spring cucumber -r features --tags ~@javascript --tags ~@slow'
-alias scj='spring cucumber -r features --tags @javascript'
-alias sr='spring rspec spec'
-alias srw='spring rspec spec --tag wip'
-alias srf='spring rspec spec --only-failures'
 
 alias t='tig'
 # FIXME: rewrite this mess to just get the current completion
