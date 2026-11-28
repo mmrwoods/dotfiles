@@ -39,6 +39,11 @@ export HOMEBREW_NO_AUTO_UPDATE=1
 export HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK=1
 export HOMEBREW_NO_INSTALL_UPGRADE=1
 
+# Disable npm and yarn postinstall scripts by default
+export NPM_CONFIG_IGNORE_SCRIPTS=true
+export YARN_IGNORE_SCRIPTS=true # yarn version 1
+export YARN_ENABLE_SCRIPTS=false # yarn version 2+
+
 alias which="/usr/bin/which" # fuck you node-which
 
 # set homebrew env vars and paths
