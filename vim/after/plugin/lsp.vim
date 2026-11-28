@@ -73,18 +73,30 @@ augroup vimrc_lsp
     \   setlocal formatexpr=lsp#lsp#FormatExpr() |
     \ endif
 
-  " brew install typescript-language-server
-  autocmd User LspSetup call LspAddServer([#{
-    \   name: 'typescriptls',
-    \   filetype: ['typescript', 'javascript', 'typescriptreact', 'javascriptreact'],
-    \   path: 'typescript-language-server',
-    \   args: ['--stdio'],
-    \   debug: v:false,
-    \   initializationOptions: #{
-    \     tsserver: #{ trace: 'off' },
-    \     preferences: #{ importModuleSpecifierPreference: 'relative' }
-    \   }
-    \  }])
+  " brew install typescript-language-server && npm install -g @typescript/typescript6
+  " Pin tsserver to a globally installed version, otherwise typescript
+  " language server uses a local version, potentially running untrusted code
+  " Install typescript6, because typescript language server requires <7
+  " TODO: replace with built in lsp in typescript 7, e.g. tsc --lsp --stdio
+  let s:tsserver = '/opt/homebrew/lib/node_modules/@typescript/typescript6/node_modules/@typescript/old/lib/tsserver.js'
+  if filereadable(s:tsserver)
+    autocmd User LspSetup call LspAddServer([#{
+      \   name: 'typescriptls',
+      \   filetype: ['typescript', 'javascript', 'typescriptreact', 'javascriptreact'],
+      \   path: 'typescript-language-server',
+      \   args: ['--stdio'],
+      \   debug: v:false,
+      \   initializationOptions: #{
+      \     tsserver: #{
+      \       trace: 'off',
+      \       path: s:tsserver
+      \     },
+      \     preferences: #{ importModuleSpecifierPreference: 'relative' }
+      \   }
+      \  }])
+  else
+    echomsg 'lsp.vim: ' . s:tsserver . ' not found, typescriptls skipped'
+  endif
 
   " npm i -g vscode-langservers-extracted
   autocmd User LspSetup call LspAddServer([#{
