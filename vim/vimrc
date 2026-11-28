@@ -452,6 +452,9 @@ let g:Lf_MruWildIgnore = {
 " Just using public function FindRootDirectory() with MRU mappings
 let g:rooter_manual_only = 1
 
+" Include vimrc in vim-rooter patterns for editing in ~/dotfiles/vim
+let g:rooter_patterns = ['.git', 'Makefile', 'package.json', 'vimrc']
+
 " Use built in terminal to run tests using vim-test
 let g:test#strategy = 'vimterminal'
 
