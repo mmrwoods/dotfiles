@@ -36,6 +36,11 @@
 [merge]
   # show diffstat at the end of a merge
   stat = true
+[safe]
+  # only use bare repos when specified via --git-dir or GIT_DIR, stops a bare
+  # repo embedded in a cloned repo running commands from its config, e.g.
+  # core.fsmonitor, when git runs inside it (e.g. the bash prompt on cd)
+  bareRepository = explicit
 [alias]
   # list all aliases, taken from git wiki
   aliases = !git config --get-regexp 'alias.*' | colrm 1 6 | egrep --color '^\\w+'

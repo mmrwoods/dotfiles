@@ -236,6 +236,13 @@ alias svim='vim -u ~/.vim/vimrc.sensible'
 alias h='history'
 alias hs='history'
 
+# Bundler runs git inside bare repos (its git source cache), allowed
+# only for bundler as safe.bareRepository is explicit in git config
+bundle() {
+  GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=safe.bareRepository \
+    GIT_CONFIG_VALUE_0=all command bundle "$@"
+}
+
 alias b='bundle'
 alias bi='bundle install'
 alias be='bundle exec'
