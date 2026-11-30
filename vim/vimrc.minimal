@@ -1,4 +1,6 @@
 " vim: set syntax=vim:
+set nocompatible
+set nomodeline
 set noloadplugins
 packadd friendly
 packadd committia
