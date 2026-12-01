@@ -370,4 +370,4 @@ mkpw() {
 }
 
 # what is my ip again?
-whatismyip() { curl -s http://ipv4.icanhazip.com/ | tr -d '\n' ; if [ -t 1 ] ; then echo; fi }
+whatismyip() { curl -s https://ipv4.icanhazip.com/ | tr -d '\n' ; if [ -t 1 ] ; then echo; fi }
