@@ -136,16 +136,24 @@ augroup vimrc_lsp
     \   features: #{ diagnostics: v:false }
     \ }])
 
-  " brew install solargraph
-  " Note: ruby-lsp not supported by yegappan/lsp (does not support
-  " pull diagnostics or incremental text did change notifications)
+  " " brew install solargraph
+  " autocmd User LspSetup call LspAddServer([#{
+  "   \   name: 'solargraph',
+  "   \   filetype: 'ruby',
+  "   \   path: 'solargraph',
+  "   \   args: ['stdio'],
+  "   \   debug: v:true,
+  "   \   initializationOptions: #{ formatting: v:true },
+  "   \   features: #{ diagnostics: v:false }
+  "   \ }])
+
+  " gem install ruby-lsp (for each ruby version)
   autocmd User LspSetup call LspAddServer([#{
-    \   name: 'solargraph',
+    \   name: 'ruby-lsp',
     \   filetype: 'ruby',
-    \   path: 'solargraph',
-    \   args: ['stdio'],
-    \   initializationOptions: #{ formatting: v:true },
-    \   features: #{ diagnostics: v:false }
+    \   path: '~/.rbenv/shims/ruby-lsp',
+    \   args: [],
+    \   debug: v:true,
     \ }])
 
   " pipx install jedi-language-server
