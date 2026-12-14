@@ -247,7 +247,22 @@ alias b='bundle'
 alias bi='bundle install'
 alias be='bundle exec'
 
-alias cap='bundle exec cap'
+# Run via bundle exec within a bundled project, otherwise run the global gem
+_bundled() {
+  local dir=$PWD
+  while [ "$dir" != / ]; do
+    if [ -f "$dir/Gemfile" ]; then bundle exec "$@"; return; fi
+    dir=$(dirname "$dir")
+  done
+  command "$@"
+}
+
+alias cap='_bundled cap'
+alias cucumber='_bundled cucumber'
+alias rails='_bundled rails'
+alias rake='_bundled rake'
+alias rspec='_bundled rspec'
+alias rubocop='_bundled rubocop'
 
 alias c='bundle exec cucumber -r features'
 alias cw='bundle exec cucumber -r features -p wip'
